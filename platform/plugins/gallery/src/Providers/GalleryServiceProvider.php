@@ -60,17 +60,17 @@ class GalleryServiceProvider extends ServiceProvider
             SlugHelper::setPrefix(Gallery::class, 'galleries', true);
         });
 
-        DashboardMenu::default()->beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-gallery')
-                        ->priority(5)
-                        ->name('plugins/gallery::gallery.menu_name')
-                        ->icon('ti ti-camera')
-                        ->route('galleries.index')
-                );
-        });
+        // DashboardMenu::default()->beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-gallery')
+        //                 ->priority(5)
+        //                 ->name('plugins/gallery::gallery.menu_name')
+        //                 ->icon('ti ti-camera')
+        //                 ->route('galleries.index')
+        //         );
+        // });
 
         if (defined('LANGUAGE_MODULE_SCREEN_NAME') && defined('LANGUAGE_ADVANCED_MODULE_SCREEN_NAME')) {
             LanguageAdvancedManager::registerModule(Gallery::class, [

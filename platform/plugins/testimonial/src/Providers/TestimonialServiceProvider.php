@@ -39,16 +39,16 @@ class TestimonialServiceProvider extends ServiceProvider
             ]);
         }
 
-        DashboardMenu::beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem([
-                    'id' => 'cms-plugins-testimonial',
-                    'priority' => 5,
-                    'name' => 'plugins/testimonial::testimonial.name',
-                    'icon' => 'ti ti-user-star',
-                    'url' => route('testimonial.index'),
-                    'permissions' => ['testimonial.index'],
-            ]);
-        });
+        // DashboardMenu::beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem([
+        //             'id' => 'cms-plugins-testimonial',
+        //             'priority' => 5,
+        //             'name' => 'plugins/testimonial::testimonial.name',
+        //             'icon' => 'ti ti-user-star',
+        //             'url' => route('testimonial.index'),
+        //             'permissions' => ['testimonial.index'],
+        //     ]);
+        // });
     }
 }

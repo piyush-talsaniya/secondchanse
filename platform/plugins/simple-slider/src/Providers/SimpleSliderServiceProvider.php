@@ -44,29 +44,29 @@ class SimpleSliderServiceProvider extends ServiceProvider
             ->loadMigrations()
             ->publishAssets();
 
-        DashboardMenu::default()->beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-simple-slider')
-                        ->priority(390)
-                        ->name('plugins/simple-slider::simple-slider.menu')
-                        ->icon('ti ti-slideshow')
-                        ->route('simple-slider.index')
-                );
-        });
+        // DashboardMenu::default()->beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-simple-slider')
+        //                 ->priority(390)
+        //                 ->name('plugins/simple-slider::simple-slider.menu')
+        //                 ->icon('ti ti-slideshow')
+        //                 ->route('simple-slider.index')
+        //         );
+        // });
 
-        PanelSectionManager::default()->beforeRendering(function (): void {
-            PanelSectionManager::registerItem(
-                SettingOthersPanelSection::class,
-                fn () => PanelSectionItem::make('simple_sliders')
-                    ->setTitle(trans('plugins/simple-slider::simple-slider.settings.title'))
-                    ->withIcon('ti ti-slideshow')
-                    ->withPriority(430)
-                    ->withDescription(trans('plugins/simple-slider::simple-slider.settings.description'))
-                    ->withRoute('simple-slider.settings')
-            );
-        });
+        // PanelSectionManager::default()->beforeRendering(function (): void {
+        //     PanelSectionManager::registerItem(
+        //         SettingOthersPanelSection::class,
+        //         fn () => PanelSectionItem::make('simple_sliders')
+        //             ->setTitle(trans('plugins/simple-slider::simple-slider.settings.title'))
+        //             ->withIcon('ti ti-slideshow')
+        //             ->withPriority(430)
+        //             ->withDescription(trans('plugins/simple-slider::simple-slider.settings.description'))
+        //             ->withRoute('simple-slider.settings')
+        //     );
+        // });
 
         if (defined('LANGUAGE_MODULE_SCREEN_NAME') && defined('LANGUAGE_ADVANCED_MODULE_SCREEN_NAME')) {
             Language::registerModule(SimpleSlider::class);

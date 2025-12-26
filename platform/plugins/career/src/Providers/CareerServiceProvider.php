@@ -29,18 +29,18 @@ class CareerServiceProvider extends ServiceProvider
             ->loadAndPublishViews()
             ->loadRoutes();
 
-        DashboardMenu::beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem([
-                    'id' => 'cms-plugins-career',
-                    'priority' => 5,
-                    'parent_id' => null,
-                    'name' => 'plugins/career::career.name',
-                    'icon' => 'ti ti-news',
-                    'url' => route('careers.index'),
-                    'permissions' => ['careers.index'],
-                ]);
-        });
+        // DashboardMenu::beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem([
+        //             'id' => 'cms-plugins-career',
+        //             'priority' => 5,
+        //             'parent_id' => null,
+        //             'name' => 'plugins/career::career.name',
+        //             'icon' => 'ti ti-news',
+        //             'url' => route('careers.index'),
+        //             'permissions' => ['careers.index'],
+        //         ]);
+        // });
 
         SlugHelper::registering(function (): void {
             SlugHelper::registerModule(Career::class, fn () => trans('plugins/career::career.careers'));

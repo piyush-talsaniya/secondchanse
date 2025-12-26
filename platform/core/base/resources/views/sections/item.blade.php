@@ -1,3 +1,9 @@
+<style>
+    #panel-section-item-system-updater{
+        display: none !important;
+    }
+</style>
+
 <div
     id="panel-section-item-{{ $sectionId }}-{{ $id }}"
     data-priority="{{ $priority }}"

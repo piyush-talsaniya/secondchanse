@@ -67,46 +67,46 @@ class FaqServiceProvider extends ServiceProvider
             }
         }
 
-        DashboardMenu::default()->beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-faq')
-                        ->priority(420)
-                        ->name('plugins/faq::faq.name')
-                        ->icon('ti ti-help-octagon')
-                )
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-faq-list')
-                        ->priority(0)
-                        ->parentId('cms-plugins-faq')
-                        ->name('plugins/faq::faq.name')
-                        ->icon('ti ti-list-check')
-                        ->route('faq.index')
-                )
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-faq-category')
-                        ->priority(10)
-                        ->parentId('cms-plugins-faq')
-                        ->name('plugins/faq::faq-category.name')
-                        ->icon('ti ti-folder')
-                        ->route('faq_category.index')
-                );
-        });
+        // DashboardMenu::default()->beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-faq')
+        //                 ->priority(420)
+        //                 ->name('plugins/faq::faq.name')
+        //                 ->icon('ti ti-help-octagon')
+        //         )
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-faq-list')
+        //                 ->priority(0)
+        //                 ->parentId('cms-plugins-faq')
+        //                 ->name('plugins/faq::faq.name')
+        //                 ->icon('ti ti-list-check')
+        //                 ->route('faq.index')
+        //         )
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-faq-category')
+        //                 ->priority(10)
+        //                 ->parentId('cms-plugins-faq')
+        //                 ->name('plugins/faq::faq-category.name')
+        //                 ->icon('ti ti-folder')
+        //                 ->route('faq_category.index')
+        //         );
+        // });
 
-        PanelSectionManager::default()->beforeRendering(function (): void {
-            PanelSectionManager::registerItem(
-                SettingOthersPanelSection::class,
-                fn () => PanelSectionItem::make('faqs')
-                    ->setTitle(trans('plugins/faq::faq.settings.title'))
-                    ->withIcon('ti ti-settings-question')
-                    ->withPriority(420)
-                    ->withDescription(trans('plugins/faq::faq.settings.description'))
-                    ->withRoute('faqs.settings')
-            );
-        });
+        // PanelSectionManager::default()->beforeRendering(function (): void {
+        //     PanelSectionManager::registerItem(
+        //         SettingOthersPanelSection::class,
+        //         fn () => PanelSectionItem::make('faqs')
+        //             ->setTitle(trans('plugins/faq::faq.settings.title'))
+        //             ->withIcon('ti ti-settings-question')
+        //             ->withPriority(420)
+        //             ->withDescription(trans('plugins/faq::faq.settings.description'))
+        //             ->withRoute('faqs.settings')
+        //     );
+        // });
 
         $this->app->register(HookServiceProvider::class);
         $this->app->register(EventServiceProvider::class);

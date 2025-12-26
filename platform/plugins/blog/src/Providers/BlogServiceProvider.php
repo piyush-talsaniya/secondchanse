@@ -94,43 +94,43 @@ class BlogServiceProvider extends ServiceProvider
             SlugHelper::setPrefix(Category::class, null, true);
         });
 
-        DashboardMenu::default()->beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-blog')
-                        ->priority(3)
-                        ->name('plugins/blog::base.menu_name')
-                        ->icon('ti ti-article')
-                )
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-blog-post')
-                        ->priority(10)
-                        ->parentId('cms-plugins-blog')
-                        ->name('plugins/blog::posts.menu_name')
-                        ->icon('ti ti-file-text')
-                        ->route('posts.index')
-                )
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-blog-categories')
-                        ->priority(20)
-                        ->parentId('cms-plugins-blog')
-                        ->name('plugins/blog::categories.menu_name')
-                        ->icon('ti ti-folder')
-                        ->route('categories.index')
-                )
-                ->registerItem(
-                    DashboardMenuItem::make()
-                        ->id('cms-plugins-blog-tags')
-                        ->priority(30)
-                        ->parentId('cms-plugins-blog')
-                        ->name('plugins/blog::tags.menu_name')
-                        ->icon('ti ti-tag')
-                        ->route('tags.index')
-                );
-        });
+        // DashboardMenu::default()->beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-blog')
+        //                 ->priority(3)
+        //                 ->name('plugins/blog::base.menu_name')
+        //                 ->icon('ti ti-article')
+        //         )
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-blog-post')
+        //                 ->priority(10)
+        //                 ->parentId('cms-plugins-blog')
+        //                 ->name('plugins/blog::posts.menu_name')
+        //                 ->icon('ti ti-file-text')
+        //                 ->route('posts.index')
+        //         )
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-blog-categories')
+        //                 ->priority(20)
+        //                 ->parentId('cms-plugins-blog')
+        //                 ->name('plugins/blog::categories.menu_name')
+        //                 ->icon('ti ti-folder')
+        //                 ->route('categories.index')
+        //         )
+        //         ->registerItem(
+        //             DashboardMenuItem::make()
+        //                 ->id('cms-plugins-blog-tags')
+        //                 ->priority(30)
+        //                 ->parentId('cms-plugins-blog')
+        //                 ->name('plugins/blog::tags.menu_name')
+        //                 ->icon('ti ti-tag')
+        //                 ->route('tags.index')
+        //         );
+        // });
 
         PanelSectionManager::default()->beforeRendering(function (): void {
             PanelSectionManager::registerItem(

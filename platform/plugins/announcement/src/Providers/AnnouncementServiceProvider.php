@@ -29,31 +29,31 @@ class AnnouncementServiceProvider extends ServiceProvider
 
         $this->app->booted(fn (Application $app) => $app->register(HookServiceProvider::class));
 
-        DashboardMenu::beforeRetrieving(function (): void {
-            DashboardMenu::make()
-                ->registerItem([
-                    'id' => 'cms-plugins-announcement',
-                    'priority' => 10,
-                    'parent_id' => null,
-                    'name' => 'plugins/announcement::announcements.name',
-                    'url' => route('announcements.index'),
-                    'icon' => 'ti ti-speakerphone',
-                    'permissions' => ['announcements.index'],
-                ]);
-        });
+        // DashboardMenu::beforeRetrieving(function (): void {
+        //     DashboardMenu::make()
+        //         ->registerItem([
+        //             'id' => 'cms-plugins-announcement',
+        //             'priority' => 10,
+        //             'parent_id' => null,
+        //             'name' => 'plugins/announcement::announcements.name',
+        //             'url' => route('announcements.index'),
+        //             'icon' => 'ti ti-speakerphone',
+        //             'permissions' => ['announcements.index'],
+        //         ]);
+        // });
 
-        PanelSectionManager::beforeRendering(function (): void {
-            PanelSectionManager::default()
-                ->registerItem(
-                    SettingOthersPanelSection::class,
-                    fn () => PanelSectionItem::make('announcement-settings')
-                        ->setTitle(trans('plugins/announcement::announcements.settings.name'))
-                        ->withIcon('ti ti-speakerphone')
-                        ->withDescription(trans('plugins/announcement::announcements.settings.description'))
-                        ->withPriority(999)
-                        ->withRoute('announcements.settings')
-                );
-        });
+        // PanelSectionManager::beforeRendering(function (): void {
+        //     PanelSectionManager::default()
+        //         ->registerItem(
+        //             SettingOthersPanelSection::class,
+        //             fn () => PanelSectionItem::make('announcement-settings')
+        //                 ->setTitle(trans('plugins/announcement::announcements.settings.name'))
+        //                 ->withIcon('ti ti-speakerphone')
+        //                 ->withDescription(trans('plugins/announcement::announcements.settings.description'))
+        //                 ->withPriority(999)
+        //                 ->withRoute('announcements.settings')
+        //         );
+        // });
 
         if (
             defined('LANGUAGE_MODULE_SCREEN_NAME')

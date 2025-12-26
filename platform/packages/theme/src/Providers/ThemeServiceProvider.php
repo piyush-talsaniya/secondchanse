@@ -42,7 +42,7 @@ class ThemeServiceProvider extends ServiceProvider
 
         DashboardMenu::default()->beforeRetrieving(function (DashboardMenuSupport $menu): void {
             $config = $this->app['config'];
-
+           
             $menu
                 ->registerItem(
                     DashboardMenuItem::make()
