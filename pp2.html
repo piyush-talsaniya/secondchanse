@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clean Reel Slider</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===============================
+   BASIC
+================================ */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 15px;
+}
+
+/* ===============================
+   REEL CARD SLIDER
+================================ */
+.reel-card-slider {
+  position: relative;
+}
+
+.cards-wrapper {
+  overflow: hidden;
+  height: 620px;
+  cursor: grab;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.4s ease;
+}
+
+.card {
+  width: 360px;
+  height: 600px;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.card video,
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Play icon */
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36px;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* Navigation */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fe6927;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  padding: 8px 20px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.nav:hover {
+  background: #fdcfba;
+  color: #fe6927;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* ===============================
+   VIDEO MODAL
+================================ */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.video-modal.active {
+  display: flex;
+}
+
+.modal-card {
+  width: 360px;
+  height: 640px;
+  background: #000;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.modal-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <div class="container">
+    <div class="reel-card-slider">
+
+      <button class="nav prev">❮</button>
+
+      <div class="cards-wrapper">
+        <div class="cards"></div>
+      </div>
+
+      <button class="nav next">❯</button>
+
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="video-modal" id="videoModal">
+  <span class="close-modal">✕</span>
+  <div class="modal-card"></div>
+</div>
+
+<script>
+/* ===============================
+   VIDEO DATA (SELF HOSTED)
+================================ */
+const reels = [
+  {
+    video: "https://www.instagram.com/reel/DQOvvecjOju",
+    thumbnail: "images/thumb1.jpg"
+  },
+  {
+    video: "https://www.instagram.com/reel/DQOvvecjOju",
+    thumbnail: "images/thumb2.jpg"
+  },
+  {
+    video: "https://www.instagram.com/reel/DQOvvecjOju",
+    thumbnail: "images/thumb3.jpg"
+  }
+];
+
+/* ===============================
+   ELEMENTS
+================================ */
+const cards = document.querySelector(".cards");
+const wrapper = document.querySelector(".cards-wrapper");
+const modal = document.getElementById("videoModal");
+const modalCard = document.querySelector(".modal-card");
+
+let current = 0;
+let startX = 0;
+let isDragging = false;
+let prevTranslate = 0;
+const gap = 16;
+
+/* ===============================
+   CREATE CARDS
+================================ */
+reels.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="${item.thumbnail}">
+    <div class="play-icon">▶</div>
+  `;
+
+  card.addEventListener("click", () => {
+    modalCard.innerHTML = "";
+
+    const video = document.createElement("video");
+    video.src = item.video;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+
+    modalCard.appendChild(video);
+    modal.classList.add("active");
+  });
+
+  cards.appendChild(card);
+});
+
+/* ===============================
+   SLIDER LOGIC
+================================ */
+function update() {
+  const cardWidth = document.querySelector(".card").offsetWidth + gap;
+  const max = reels.length - 1;
+  current = Math.max(0, Math.min(current, max));
+  prevTranslate = -(current * cardWidth);
+  cards.style.transform = `translateX(${prevTranslate}px)`;
+}
+
+document.querySelector(".next").onclick = () => {
+  current++;
+  update();
+};
+
+document.querySelector(".prev").onclick = () => {
+  current--;
+  update();
+};
+
+/* ===============================
+   DRAG
+================================ */
+wrapper.addEventListener("mousedown", e => {
+  isDragging = true;
+  startX = e.pageX;
+  cards.style.transition = "none";
+});
+
+wrapper.addEventListener("mousemove", e => {
+  if (!isDragging) return;
+  const diff = e.pageX - startX;
+  cards.style.transform = `translateX(${prevTranslate + diff}px)`;
+});
+
+wrapper.addEventListener("mouseup", endDrag);
+wrapper.addEventListener("mouseleave", endDrag);
+
+function endDrag(e) {
+  if (!isDragging) return;
+  isDragging = false;
+
+  const diff = e.pageX - startX;
+  if (diff < -60) current++;
+  if (diff > 60) current--;
+
+  cards.style.transition = "transform 0.4s ease";
+  update();
+}
+
+/* ===============================
+   MODAL CLOSE
+================================ */
+document.querySelector(".close-modal").onclick = closeModal;
+modal.onclick = closeModal;
+modalCard.onclick = e => e.stopPropagation();
+
+function closeModal() {
+  modal.classList.remove("active");
+  modalCard.innerHTML = "";
+}
+
+window.addEventListener("resize", update);
+update();
+</script>
+
+</body>
+</html>
